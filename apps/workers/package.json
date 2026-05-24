@@ -1,0 +1,42 @@
+{
+  "name": "@copytrade/workers",
+  "version": "0.0.1",
+  "description": "Copytrade — background workers: SEC Form 4, House PTR, Senate PTR, CourtListener scrapers",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "clean": "rm -rf dist",
+    "typecheck": "tsc --noEmit",
+    "worker": "node dist/resqueWorker.js",
+    "scheduler": "node dist/resqueScheduler.js",
+    "fetch:secform4": "node dist/sources/secForm4.js",
+    "fetch:sec13": "node dist/sources/secSchedule13.js",
+    "fetch:houseptr": "node dist/sources/housePtr.js",
+    "fetch:houseptr-extract": "node dist/sources/extractHousePtr.js",
+    "fetch:senateptr": "node dist/sources/senatePtr.js",
+    "fetch:senatestockwatcher": "node dist/sources/senateStockWatcher.js",
+    "fetch:courtlistener": "node dist/sources/courtListener.js",
+    "fetch:scotus": "node dist/sources/scotusSync.js",
+    "fetch:whitehouse": "node dist/sources/whiteHouseExec.js",
+    "fetch:fedreserve": "node dist/sources/fedReserveBanks.js",
+    "fetch:all": "node dist/index.js"
+  },
+  "dependencies": {
+    "@copytrade/core": "workspace:*",
+    "adm-zip": "^0.5.16",
+    "dotenv": "^16.6.1",
+    "fast-xml-parser": "^4.5.1",
+    "ioredis": "^5.8.2",
+    "node-resque": "^9.5.0",
+    "pdf-parse": "^2.4.5",
+    "tough-cookie": "^5.1.0"
+  },
+  "devDependencies": {
+    "@types/adm-zip": "^0.5.7",
+    "@types/node": "^24.10.1",
+    "@types/pdf-parse": "^1.1.5",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}

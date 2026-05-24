@@ -1,0 +1,29 @@
+{
+  "name": "@copytrade/core",
+  "version": "0.0.1",
+  "description": "Copytrade — shared db models, postgres + redis clients, migrations",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "clean": "rm -rf dist",
+    "typecheck": "tsc --noEmit",
+    "migrate": "DOTENV_CONFIG_PATH=../../.env ts-node -r dotenv/config src/migrate.ts"
+  },
+  "dependencies": {
+    "bunyan": "^1.8.15",
+    "ioredis": "^5.8.2",
+    "kysely": "^0.28.8",
+    "node-resque": "^9.5.0",
+    "pg": "^8.16.3"
+  },
+  "devDependencies": {
+    "@types/bunyan": "^1.8.11",
+    "@types/node": "^24.10.1",
+    "@types/pg": "^8.15.6",
+    "dotenv": "^16.6.1",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "copytrade",
+  "private": true,
+  "packageManager": "pnpm@10.28.1",
+  "scripts": {
+    "dev": "pnpm -r dev",
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "clean": "pnpm -r clean",
+    "migrate": "pnpm --filter @copytrade/core run migrate",
+    "fetch:secform4": "pnpm --filter @copytrade/workers run fetch:secform4",
+    "fetch:sec13": "pnpm --filter @copytrade/workers run fetch:sec13",
+    "fetch:houseptr": "pnpm --filter @copytrade/workers run fetch:houseptr",
+    "fetch:houseptr-extract": "pnpm --filter @copytrade/workers run fetch:houseptr-extract",
+    "fetch:senateptr": "pnpm --filter @copytrade/workers run fetch:senateptr",
+    "fetch:senatestockwatcher": "pnpm --filter @copytrade/workers run fetch:senatestockwatcher",
+    "fetch:courtlistener": "pnpm --filter @copytrade/workers run fetch:courtlistener",
+    "fetch:scotus": "pnpm --filter @copytrade/workers run fetch:scotus",
+    "fetch:whitehouse": "pnpm --filter @copytrade/workers run fetch:whitehouse",
+    "fetch:fedreserve": "pnpm --filter @copytrade/workers run fetch:fedreserve",
+    "fetch:all": "pnpm --filter @copytrade/workers run fetch:all"
+  },
+  "dependencies": {
+    "dotenv": "^16.6.1"
+  }
+}

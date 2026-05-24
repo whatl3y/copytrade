@@ -1,0 +1,75 @@
+services:
+  redis:
+    image: 'redis:latest'
+    ports:
+      - '6379:6379'
+
+  postgres:
+    image: 'postgres:16'
+    ports:
+      - '5433:5432'
+    environment:
+      - POSTGRES_DB=copytrade
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=copytrade
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  api:
+    restart: always
+    build:
+      context: .
+      dockerfile: ./apps/api/Dockerfile
+    depends_on:
+      - postgres
+      - redis
+    ports:
+      - '8000:8000'
+    env_file: .env
+    environment:
+      - DATABASE_URL=postgres://postgres:copytrade@postgres:5432/copytrade
+      - PORT=8000
+      - REDIS_URL=redis://redis:6379
+
+  web:
+    restart: always
+    build:
+      context: .
+      dockerfile: ./apps/web/Dockerfile
+      args:
+        - VITE_API_URL=${VITE_API_URL:-http://api:8000}
+    depends_on:
+      - api
+    ports:
+      - '5174:5174'
+
+  workers:
+    restart: always
+    build:
+      context: .
+      dockerfile: ./apps/workers/Dockerfile
+    depends_on:
+      - postgres
+      - redis
+    env_file: .env
+    environment:
+      - DATABASE_URL=postgres://postgres:copytrade@postgres:5432/copytrade
+      - REDIS_URL=redis://redis:6379
+    command: ['node', 'apps/workers/dist/resqueWorker.js']
+
+  workers-scheduler:
+    restart: always
+    build:
+      context: .
+      dockerfile: ./apps/workers/Dockerfile
+    depends_on:
+      - redis
+      - postgres
+    env_file: .env
+    environment:
+      - DATABASE_URL=postgres://postgres:copytrade@postgres:5432/copytrade
+      - REDIS_URL=redis://redis:6379
+    command: ['node', 'apps/workers/dist/resqueScheduler.js']
+
+volumes:
+  pgdata:
