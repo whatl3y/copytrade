@@ -55,6 +55,12 @@ services:
     environment:
       - DATABASE_URL=postgres://postgres:copytrade@postgres:5432/copytrade
       - REDIS_URL=redis://redis:6379
+      - PLAYWRIGHT_BROWSERS_PATH=/app/.cache/ms-playwright
+      - EFD_SESSION_DIR=/app/.cache/efd
+    volumes:
+      # Persist the eFD Playwright session so we don't have to re-warm Akamai
+      # every container restart.
+      - efd_session:/app/.cache/efd
     command: ['node', 'apps/workers/dist/resqueWorker.js']
 
   workers-scheduler:
@@ -73,3 +79,4 @@ services:
 
 volumes:
   pgdata:
+  efd_session:

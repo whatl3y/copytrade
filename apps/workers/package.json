@@ -30,6 +30,9 @@
     "ioredis": "^5.8.2",
     "node-resque": "^9.5.0",
     "pdf-parse": "^2.4.5",
+    "playwright": "^1.60.0",
+    "playwright-extra": "^4.3.6",
+    "puppeteer-extra-plugin-stealth": "^2.11.2",
     "tough-cookie": "^5.1.0"
   },
   "devDependencies": {
